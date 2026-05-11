@@ -1,0 +1,160 @@
+/* ============================================================
+   FREDDIE MERCURY PORTFOLIO — STYLE.CSS
+   ============================================================ */
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --gold-dark: #9a7a2e;
+  --black: #080808;
+  --black-2: #111111;
+  --black-3: #1c1c1c;
+  --white: #f5f0e8;
+  --white-dim: rgba(245, 240, 232, 0.7);
+
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-ui: 'Montserrat', sans-serif;
+
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+.text-center { text-align: center; }
+
+/* Obrazky přidány do obsahu */
+.content-img {
+  width: 100%;
+  max-width: 700px;
+  margin: 3rem auto;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+/* ---------- PAGE SWITCHING ---------- */
+.page { display: none; }
+.page.active-page { display: block; }
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3rem; background: transparent;
+  transition: background var(--transition), padding var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(8, 8, 8, 0.95); backdrop-filter: blur(12px);
+  padding: 1rem 3rem; border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+.nav-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-a {
+  font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim);
+  transition: color var(--transition); position: relative; cursor: pointer;
+}
+.nav-a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width var(--transition);
+}
+.nav-a:hover, .nav-a.active { color: var(--gold); }
+.nav-a:hover::after, .nav-a.active::after { width: 100%; }
+
+/* ---------- HERO ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; }
+.hero-content { position: relative; z-index: 2; padding: 8rem 0 6rem 6rem; }
+.hero-pre { font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.hero-title { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 900; line-height: 0.95; color: var(--white); margin-bottom: 1.5rem; }
+.hero-title span { color: var(--gold); display: block; }
+.hero-sub { font-family: var(--font-body); font-style: italic; font-size: 1.25rem; color: var(--white-dim); margin-bottom: 2.5rem; }
+
+.page-hero { height: 40vh; min-height: 280px; display: flex; align-items: flex-end; background: linear-gradient(to bottom, transparent 30%, var(--black) 100%); }
+.page-hero-content { padding: 0 6rem 4rem; }
+.page-hero-pre { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.page-hero-title { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; color: var(--white); line-height: 1; }
+
+/* ---------- BUTTONS ---------- */
+.btn-gold {
+  font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--black); background: var(--gold);
+  padding: 0.9rem 2.2rem; border: none; cursor: pointer; transition: var(--transition);
+}
+.btn-gold:hover { background: var(--gold-light); box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4); }
+
+/* ---------- SECTIONS & UTILS ---------- */
+.section-pad { padding: 6rem 0; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+.section-title span { color: var(--gold); }
+.section-sub { font-style: italic; font-size: 1.15rem; color: var(--white-dim); max-width: 600px; margin-bottom: 3.5rem; }
+
+.quote-section { padding: 5rem 0; background: var(--black-2); border-top: 1px solid rgba(201, 168, 76, 0.15); border-bottom: 1px solid rgba(201, 168, 76, 0.15); text-align: center; }
+.quote-section blockquote { font-style: italic; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--white); max-width: 800px; margin: 0 auto; }
+.quote-mark { font-family: var(--font-display); font-size: 4rem; color: var(--gold); opacity: 0.6; vertical-align: -1rem; margin: 0 0.3rem; }
+
+/* ---------- CARDS GRID ---------- */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.1); }
+.card { background: var(--black-2); padding: 2.5rem; transition: background var(--transition); cursor: pointer; }
+.card:hover { background: var(--black-3); }
+.card-icon { font-size: 1.8rem; color: var(--gold); margin-bottom: 1.2rem; opacity: 0.8; }
+.card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem; }
+.card p { font-size: 0.95rem; color: var(--white-dim); line-height: 1.7; }
+
+/* ---------- TIMELINE ---------- */
+.timeline { position: relative; max-width: 900px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; left: 50%; width: 1px; top: 0; bottom: 0; background: var(--gold); opacity: 0.4; }
+.timeline-item { width: 50%; padding: 2rem; position: relative; }
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+.timeline-content { background: var(--black-3); padding: 1.5rem; border: 1px solid rgba(201, 168, 76, 0.08); }
+.timeline-year { font-family: var(--font-display); font-size: 0.85rem; color: var(--gold); letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; }
+
+/* ---------- SONGS GRID ---------- */
+.songs-grid { display: flex; flex-direction: column; gap: 1px; background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.1); }
+.song-card { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 2rem; padding: 1.8rem 2rem; background: var(--black-2); transition: var(--transition); }
+.song-card:hover { background: var(--black-3); }
+.song-num { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); opacity: 0.25; font-weight: 900; }
+.song-info h3 { font-family: var(--font-display); font-size: 1rem; color: var(--white); }
+.song-album { font-family: var(--font-ui); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+
+/* ---------- AWARDS ---------- */
+.awards-big { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.1); margin-bottom: 4rem; }
+.award-big-card { background: var(--black-2); padding: 3rem 2rem; text-align: center; }
+.award-big-card.featured { border-bottom: 2px solid var(--gold); background: var(--black-3); }
+.award-big-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+.award-year { display: block; font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin: 1rem 0; }
+.bio-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.bio-list li { font-size: 0.9rem; color: var(--white-dim); padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);}
+
+/* ---------- FORM ---------- */
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.form-group label { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.form-group input, .form-group textarea { background: var(--black-3); border: 1px solid rgba(201, 168, 76, 0.15); color: var(--white); padding: 0.8rem 1rem; font-family: var(--font-body); font-size: 1rem; outline: none; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-success { display: none; }
+
+/* ---------- FOOTER ---------- */
+.footer { padding: 4rem 0 2.5rem; background: var(--black); border-top: 1px solid rgba(201, 168, 76, 0.1); }
+.footer-copy { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.12em; color: var(--white-dim); opacity: 0.4; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero-content, .page-hero-content { padding-left: 2rem; padding-right: 2rem; }
+  .timeline::before { left: 20px; }
+  .timeline-item { width: 100%; left: 0 !important; text-align: left !important; padding-left: 50px; }
+}
